@@ -1,0 +1,19 @@
+{
+  "name": "Mishra General Store",
+  "short_name": "Mishra Store",
+  "description": "Shop everyday essentials from Mishra General Store.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#087443",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

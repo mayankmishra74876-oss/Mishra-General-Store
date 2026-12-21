@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087443">
+<meta name="description" content="Mishra General Store mobile shopping app">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Mishra General Store</title>
+<style>
+:root{--g:#087443;--g2:#0b9b5b;--bg:#f4f8f5;--ink:#17231c;--muted:#68776e;--line:#e2ebe5;--white:#fff;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#075c38,#0b9b5b);color:white;padding:20px 17px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:21px;letter-spacing:.2px}.sub{opacity:.85;font-size:12px;margin-top:3px}.pill{border:1px solid #ffffff55;background:#ffffff18;color:white;padding:8px 11px;border-radius:30px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 15px;font-size:15px;margin:16px 0;background:white}
+.hero{background:#e2f5e9;border-radius:18px;padding:17px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.hero b{font-size:18px}.hero p{margin:5px 0 0;color:#426653;font-size:13px}.hero .emoji{font-size:40px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.section{font-size:18px;font-weight:800;margin:18px 0 10px}
+.cats{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.cat{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:30px;color:#33443a}.cat.active{background:var(--g);color:white;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}.pic{height:82px;border-radius:12px;background:#f0f7f2;display:grid;place-items:center;font-size:42px}.pname{font-weight:750;margin:9px 0 2px}.meta{color:var(--muted);font-size:12px}.price{font-weight:850;color:var(--g);margin-top:8px}.add{background:var(--g);color:white;border:0;border-radius:10px;padding:8px 13px;font-weight:700}.heart{border:0;background:#f5f7f5;border-radius:50%;width:31px;height:31px;font-size:17px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#69776e;font-size:11px;display:grid;gap:3px;justify-items:center}.nav strong{font-size:20px}.nav.active{color:var(--g);font-weight:800}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.btn{border:0;border-radius:12px;background:var(--g);color:white;padding:12px 15px;font-weight:750}.btn.secondary{background:#e7f4ec;color:var(--g)}.btn.danger{background:#fff0ef;color:#b42318}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:6px 0 12px;font:inherit}.muted{color:var(--muted);font-size:13px}.hide{display:none!important}.tag{background:#e8f6ed;color:var(--g);padding:4px 8px;border-radius:20px;font-size:11px;font-weight:750}
+.orderline{border-bottom:1px solid var(--line);padding:10px 0}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:8px;width:27px;height:27px}
+.combos{background:#fff8e8;border-color:#f3dfb2}.combos .tag{background:#ffedc2;color:#805400}.combos h2{font-size:17px;margin:7px 0 3px}.combo-row{border-top:1px solid #f3dfb2;margin-top:12px;padding-top:12px}.combo-row .add{flex-shrink:0}.promo-row .field{min-width:0;margin:8px 0}.promo-error{color:#b42318}.promo-success{color:var(--g)}.delivery-note{overflow-wrap:anywhere;white-space:pre-wrap}.buy-again{margin-top:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">Mishra General Store</div><div class="sub">Everyday essentials, made easy</div></div><button class="pill" onclick="toggleMode()">Owner Login</button></div></header>
+<main id="app">
+<section id="shop">
+<input id="search" class="search" placeholder="Search rice, biscuits, oil..." oninput="renderProducts()">
+<div class="hero"><div><b>Welcome to your local store</b><p>Order daily essentials for home delivery or store pickup.</p></div><div class="emoji">🛍️</div></div>
+<section class="panel combos" aria-labelledby="combo-title">
+<span class="tag">STORE SPECIAL</span><h2 id="combo-title">Daily Saver Combos</h2><div class="muted">Add everyday essentials to your cart in one tap.</div>
+<div class="row combo-row"><div><b>Breakfast Combo</b><div class="muted">Tea + Parle-G Biscuits</div></div><button class="add" aria-label="Add Breakfast Combo" onclick="addCombo('breakfast')">Add Combo</button></div>
+<div class="row combo-row"><div><b>Kitchen Basics</b><div class="muted">Rice + Wheat Flour + Salt</div></div><button class="add" aria-label="Add Kitchen Basics Combo" onclick="addCombo('kitchen')">Add Combo</button></div>
+<div class="muted" id="comboresult" role="status"></div>
+</section>
+<div class="row"><div class="section">Shop by category</div><span class="muted">Fresh stock</span></div><div class="cats" id="cats"></div>
+<div class="row"><div class="section">Popular products</div><span class="muted" id="count"></span></div><div class="grid" id="products"></div>
+</section>
+<section id="cart" class="hide">
+<div class="section">Your Cart</div><div id="cartitems"></div>
+<form class="panel" onsubmit="event.preventDefault(); applyPromo()">
+<label for="promo"><b>Have a promo code?</b></label>
+<div class="row promo-row"><input id="promo" class="field" placeholder="Enter promo code" autocomplete="off" aria-describedby="promoresult" oninput="clearPromo()"><button class="btn secondary" type="submit">Apply</button></div>
+<div class="muted" id="promoresult" role="status">Use WELCOME10 for 10% off your items.</div>
+</form>
+<div class="panel"><label for="deliverynote"><b>Delivery Instructions</b> <span class="muted">(optional)</span></label><textarea id="deliverynote" class="field" rows="2" maxlength="500" placeholder="e.g. Call when you arrive"></textarea></div>
+<div class="panel"><div class="row"><b>Subtotal</b><b id="subtotal">₹0</b></div><div class="hide" id="discountsummary"><div class="row"><span>WELCOME10 discount</span><span id="promodiscount"></span></div><div class="row"><b>Total before delivery</b><b id="discountedtotal"></b></div></div><p class="muted">Delivery charge is set by the store owner at checkout.</p><button class="btn" style="width:100%" onclick="checkout()">Proceed to Checkout</button></div>
+</section>
+<section id="orders" class="hide"><div class="section">My Orders</div><div id="myorders"></div></section>
+<section id="saved" class="hide"><div class="section">Wishlist</div><div id="wishlist"></div></section>
+<section id="help" class="hide"><div class="section">Help & Support</div><div class="panel"><b>How can we help?</b><p class="muted">Send a support request. The store owner can review it from the Owner Dashboard.</p><input id="helpname" class="field" placeholder="Your name"><input id="helpphone" class="field" placeholder="Phone number"><textarea id="helpmsg" class="field" placeholder="Describe your issue"></textarea><button class="btn" onclick="sendTicket()">Submit support request</button></div><div class="panel"><b>Frequently asked questions</b><p>• You can choose home delivery or store pickup.</p><p>• Order updates are available in My Orders.</p><p>• For urgent help, contact the store using the phone number shown by the owner.</p></div><p class="muted">Help Center is available in the app. 24/7 human support is not active unless staff are assigned.</p></section>
+<section id="owner" class="hide"><div class="row"><div class="section">Owner Dashboard</div><span class="tag">Admin</span></div><div class="panel"><div class="row"><div><div class="muted">Total orders</div><b id="totalorders">0</b></div><div><div class="muted">Sales total</div><b id="totalsales">₹0</b></div><div><div class="muted">Products</div><b id="totalproducts">0</b></div></div></div>
+<div class="section">Incoming orders</div><div id="allorders"></div>
+<div class="section">Manage products</div><div class="panel"><input id="newname" class="field" placeholder="Product name"><input id="newprice" class="field" type="number" placeholder="Price in ₹"><input id="newunit" class="field" placeholder="Unit (e.g. 1 kg / 1 pack)"><select id="newcat" class="field"><option>Grocery</option><option>Snacks</option><option>Personal Care</option><option>Household</option></select><button class="btn" onclick="addProduct()">Add product</button></div><div id="inventory"></div>
+<div class="section">Store settings</div><div class="panel"><label class="muted">Store phone</label><input id="storephone" class="field" placeholder="Add store phone"><label class="muted">Delivery charge (₹)</label><input id="delivery" class="field" type="number" value="20"><label class="muted">Minimum order (₹)</label><input id="minimum" class="field" type="number" value="100"><button class="btn" onclick="saveSettings()">Save settings</button></div><div class="panel"><b>Support inbox</b><div id="tickets"></div></div><button class="btn secondary" onclick="toggleMode()">Back to customer app</button></section>
+</main>
+<nav class="bottom" id="nav"><button class="nav active" aria-controls="shop" onclick="show('shop')"><strong>⌂</strong>Shop</button><button class="nav" aria-controls="cart" onclick="show('cart')"><strong>🛒</strong>Cart <span id="cartcount">0</span></button><button class="nav" aria-controls="orders" onclick="show('orders')"><strong>▤</strong>Orders</button><button class="nav" aria-controls="saved" onclick="show('saved')"><strong>♡</strong>Wishlist</button><button class="nav" aria-controls="help" onclick="show('help')"><strong>?</strong>Help</button></nav>
+<script>
+const seed=[
+['Rice','Grocery','🌾',62,'1 kg'],['Wheat Flour','Grocery','🌾',38,'1 kg'],['Sugar','Grocery','🍚',46,'1 kg'],['Salt','Grocery','🧂',20,'1 kg'],['Mustard Oil','Grocery','🫙',145,'1 L'],['Toor Dal','Grocery','🫘',115,'1 kg'],['Parle-G Biscuits','Snacks','🍪',10,'1 pack'],['Good Day Biscuits','Snacks','🍪',20,'1 pack'],['Kurkure','Snacks','🥨',20,'1 pack'],['Potato Chips','Snacks','🥔',10,'1 pack'],['Tea','Grocery','🍵',55,'250 g'],['Toffees','Snacks','🍬',1,'1 piece'],['Bath Soap','Personal Care','🧼',35,'1 bar'],['Shampoo Sachet','Personal Care','🧴',2,'1 sachet'],['Detergent','Household','🫧',30,'1 pack'],['Dishwash Bar','Household','🧽',25,'1 bar']];
+let products=JSON.parse(localStorage.products||'null')||seed.map((x,i)=>({id:i+1,name:x[0],cat:x[1],emoji:x[2],price:x[3],unit:x[4],stock:20}));
+let cart=JSON.parse(localStorage.cart||'{}'),orders=JSON.parse(localStorage.orders||'[]'),saved=JSON.parse(localStorage.saved||'[]'),tickets=JSON.parse(localStorage.tickets||'[]'),settings=JSON.parse(localStorage.settings||'{"phone":"","delivery":20,"minimum":100}'),activeCat='All';
+const comboProducts={breakfast:[11,7],kitchen:[1,2,4]};
+const promoHint='Use WELCOME10 for 10% off your items.';
+let promoApplied=false;
+const money=amount=>'₹'+(Number.isInteger(amount)?amount:Number(amount||0).toFixed(2));
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const discountFor=subtotal=>promoApplied?Math.round(subtotal*10)/100:0;
+function persist(){localStorage.products=JSON.stringify(products);localStorage.cart=JSON.stringify(cart);localStorage.orders=JSON.stringify(orders);localStorage.saved=JSON.stringify(saved);localStorage.tickets=JSON.stringify(tickets);localStorage.settings=JSON.stringify(settings)}
+function renderCats(){let cats=['All',...new Set(products.map(p=>p.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?'active':''}" onclick="activeCat='${c}';renderCats();renderProducts()">${c}</button>`).join('')}
+function renderProducts(){let q=(document.getElementById('search')?.value||'').toLowerCase(),list=products.filter(p=>(activeCat==='All'||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById('count').textContent=list.length+' items';document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="row"><span class="tag">${p.stock>0?'In stock':'Out of stock'}</span><button class="heart" onclick="toggleSaved(${p.id})">${saved.includes(p.id)?'♥':'♡'}</button></div><div class="pic">${p.emoji||'🛒'}</div><div class="pname">${p.name}</div><div class="meta">${p.unit} · ${p.cat}</div><div class="row"><div class="price">${money(p.price)}</div><button class="add" ${p.stock<1?'disabled':''} onclick="addCart(${p.id})">Add +</button></div></article>`).join('')||'<p class="muted">No products found.</p>'}
+function addCart(id){changeQty(id,1)}
+function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();renderProducts();renderSaved()}
+function cartItems(){return products.filter(product=>cart[product.id]>0).map(product=>({product,qty:cart[product.id]}))}
+function cartSubtotal(items){return items.reduce((sum,{product,qty})=>sum+product.price*qty,0)}
+function renderCart(){
+  const items=cartItems(),subtotal=cartSubtotal(items),discount=discountFor(subtotal);
+  document.getElementById('cartitems').innerHTML=items.map(({product,qty})=>`<div class="row orderline"><div><b>${escapeHtml(product.name)}</b><div class="muted">${money(product.price)} × ${qty}</div></div><div class="qty"><button aria-label="Decrease quantity" onclick="changeQty(${product.id},-1)">−</button>${qty}<button aria-label="Increase quantity" onclick="changeQty(${product.id},1)" ${qty>=product.stock?'disabled':''}>+</button></div></div>`).join('')||'<p class="muted">Your cart is empty.</p>';
+  document.getElementById('subtotal').textContent=money(subtotal);
+  document.getElementById('discountsummary').classList.toggle('hide',!promoApplied||!items.length);
+  document.getElementById('promodiscount').textContent='−'+money(discount);
+  document.getElementById('discountedtotal').textContent=money(subtotal-discount);
+  document.getElementById('cartcount').textContent=items.reduce((sum,{qty})=>sum+qty,0);
+}
+function stockRemaining(product){return product?Math.max(0,product.stock-(cart[product.id]||0)):0}
+function changeQty(id,delta){
+  const product=products.find(product=>product.id===id);
+  if(delta>0&&stockRemaining(product)<delta)return alert('No more stock available for this item.');
+  cart[id]=Math.max(0,(cart[id]||0)+delta);
+  if(!cart[id])delete cart[id];
+  persist();renderCart();
+}
+function addCombo(kind){
+  const items=comboProducts[kind].map(id=>products.find(product=>product.id===id));
+  const result=document.getElementById('comboresult');
+  if(items.some(product=>stockRemaining(product)<1)){
+    result.textContent='This combo is unavailable. One or more items are out of stock or already in your cart.';
+    return;
+  }
+  items.forEach(product=>{cart[product.id]=(cart[product.id]||0)+1});
+  persist();renderCart();
+  result.textContent=(kind==='breakfast'?'Breakfast Combo':'Kitchen Basics')+' added to your cart.';
+}
+function showPromoResult(message,state){
+  const result=document.getElementById('promoresult');
+  result.textContent=message;
+  result.className='muted'+(state?' promo-'+state:'');
+}
+function clearPromo(){promoApplied=false;showPromoResult(promoHint);renderCart()}
+function applyPromo(){
+  promoApplied=document.getElementById('promo').value.trim().toUpperCase()==='WELCOME10';
+  showPromoResult(promoApplied?'WELCOME10 applied: 10% off your items.':'Invalid promo code. Try WELCOME10.',promoApplied?'success':'error');
+  renderCart();
+}
+function checkout(){
+  const items=cartItems(),subtotal=cartSubtotal(items);
+  if(!items.length)return alert('Your cart is empty.');
+  if(items.some(({product,qty})=>qty>product.stock))return alert('Some quantities exceed available stock. Update your cart before checking out.');
+  if(subtotal<Number(settings.minimum||0))return alert('Minimum order is '+money(settings.minimum));
+  const name=prompt('Enter your name');if(!name)return;
+  const phone=prompt('Enter your phone number');if(!phone)return;
+  const method=prompt('Enter 1 for Home Delivery or 2 for Store Pickup','1');if(!['1','2'].includes(method))return;
+  const address=method==='1'?prompt('Enter delivery address'):'Store Pickup';if(!address)return;
+  const discount=discountFor(subtotal);
+  const order={id:Date.now(),name,phone,note:document.getElementById('deliverynote').value.trim(),discount,method:method==='1'?'Home Delivery':'Store Pickup',address,items:items.map(({product,qty})=>({id:product.id,name:product.name,price:product.price,qty})),total:subtotal-discount,charge:method==='1'?Number(settings.delivery||0):0,status:'New',date:new Date().toLocaleString()};
+  orders.unshift(order);
+  items.forEach(({product,qty})=>{product.stock-=qty});
+  cart={};
+  document.getElementById('promo').value='';
+  document.getElementById('deliverynote').value='';
+  document.getElementById('comboresult').textContent='';
+  persist();clearPromo();renderProducts();
+  alert('Order placed in this demo.');show('orders');
+}
+function orderExtras(order){return `${order.discount>0?`<div class="muted">WELCOME10 savings: ${money(order.discount)}</div>`:''}${order.note?`<div class="muted delivery-note">Delivery instructions: ${escapeHtml(order.note)}</div>`:''}`}
+function renderOrders(){document.getElementById('myorders').innerHTML=orders.map(order=>`<div class="panel"><div class="row"><b>Order #${String(order.id).slice(-6)}</b><span class="tag">${escapeHtml(order.status)}</span></div><div class="muted">${escapeHtml(order.date)} · ${escapeHtml(order.method)}</div>${order.items.map(item=>`<div class="muted">${escapeHtml(item.name)} × ${item.qty}</div>`).join('')}${orderExtras(order)}<div class="row"><b>Total ${money(order.total+order.charge)}</b><span class="muted">${escapeHtml(order.address)}</span></div><button class="btn secondary buy-again" onclick="reorder(${order.id})">Buy Again</button></div>`).join('')||'<p class="muted">Your orders will appear here.</p>'}
+function reorder(orderId){
+  const order=orders.find(order=>order.id===orderId);
+  if(!order)return;
+  let added=0,requested=0;
+  order.items.forEach(item=>{
+    const product=products.find(product=>item.id==null?product.name===item.name:product.id===item.id);
+    const qty=Math.min(item.qty,stockRemaining(product));
+    requested+=item.qty;
+    if(!qty)return;
+    cart[product.id]=(cart[product.id]||0)+qty;added+=qty;
+  });
+  if(!added)return alert('No additional items from this order are available.');
+  persist();show('cart');
+  if(added<requested)alert('Available quantities were added. Some items could not be added.');
+}
+function renderSaved(){document.getElementById('wishlist').innerHTML=products.filter(p=>saved.includes(p.id)).map(p=>`<div class="panel row"><span>${p.emoji} <b>${p.name}</b> · ${money(p.price)}</span><button class="add" onclick="addCart(${p.id})">Add</button></div>`).join('')||'<p class="muted">No saved products yet.</p>'}
+function show(id){['shop','cart','orders','saved','help','owner'].forEach(view=>document.getElementById(view).classList.toggle('hide',view!==id));document.getElementById('nav').classList.toggle('hide',id==='owner');document.querySelectorAll('.nav').forEach(button=>button.classList.toggle('active',button.getAttribute('aria-controls')===id));if(id==='cart')renderCart();if(id==='orders')renderOrders();if(id==='saved')renderSaved();window.scrollTo(0,0)}
+function toggleMode(){if(!document.getElementById('owner').classList.contains('hide')){show('shop');return}let pin=prompt('Enter owner demo PIN (1234)');if(pin!=='1234')return alert('Incorrect PIN');show('owner');renderOwner()}
+function renderOwner(){
+  document.getElementById('totalorders').textContent=orders.length;
+  document.getElementById('totalsales').textContent=money(orders.reduce((sum,order)=>sum+order.total,0));
+  document.getElementById('totalproducts').textContent=products.length;
+  document.getElementById('allorders').innerHTML=orders.map(order=>`<div class="panel"><div class="row"><b>${escapeHtml(order.name)} · ${money(order.total+order.charge)}</b><span class="tag">${escapeHtml(order.status)}</span></div><div class="muted">${escapeHtml(order.phone)} · ${escapeHtml(order.method)} · ${escapeHtml(order.address)}</div><div class="muted">${order.items.map(item=>escapeHtml(item.name)+' × '+item.qty).join(', ')}</div>${orderExtras(order)}<div class="row" style="margin-top:10px"><button class="btn secondary" onclick="setStatus(${order.id},'Accepted')">Accept</button><button class="btn secondary" onclick="setStatus(${order.id},'Preparing')">Preparing</button><button class="btn" onclick="setStatus(${order.id},'Delivered')">Delivered</button><button class="btn danger" onclick="setStatus(${order.id},'Rejected')">Reject</button></div></div>`).join('')||'<p class="muted">No orders received yet.</p>';
+  document.getElementById('inventory').innerHTML=products.map(p=>`<div class="panel row"><div><b>${p.name}</b><div class="muted">${money(p.price)} · Stock ${p.stock}</div></div><div class="qty"><button onclick="stock(${p.id},-1)">−</button><button onclick="stock(${p.id},1)">+</button></div></div>`).join('');
+  document.getElementById('tickets').innerHTML=tickets.map(t=>`<div class="orderline"><b>${t.name}</b> · ${t.phone}<p class="muted">${t.msg}</p></div>`).join('')||'<p class="muted">No support requests.</p>';
+  document.getElementById('storephone').value=settings.phone||'';
+  document.getElementById('delivery').value=settings.delivery??20;
+  document.getElementById('minimum').value=settings.minimum??100;
+}
+function setStatus(id,s){let o=orders.find(x=>x.id===id);if(o)o.status=s;persist();renderOwner();renderOrders()}
+function stock(id,d){let p=products.find(x=>x.id===id);p.stock=Math.max(0,p.stock+d);persist();renderOwner();renderProducts()}
+function addProduct(){let name=document.getElementById('newname').value.trim(),price=Number(document.getElementById('newprice').value),unit=document.getElementById('newunit').value.trim()||'1 unit',cat=document.getElementById('newcat').value;if(!name||price<=0)return alert('Enter product name and valid price.');products.push({id:Date.now(),name,price,unit,cat,emoji:'🛒',stock:10});persist();renderOwner();renderCats();renderProducts();alert('Product added.')}
+function saveSettings(){settings={phone:document.getElementById('storephone').value,delivery:Number(document.getElementById('delivery').value),minimum:Number(document.getElementById('minimum').value)};persist();alert('Settings saved on this device.')}
+function sendTicket(){let name=document.getElementById('helpname').value.trim(),phone=document.getElementById('helpphone').value.trim(),msg=document.getElementById('helpmsg').value.trim();if(!name||!phone||!msg)return alert('Please complete all support fields.');tickets.unshift({name,phone,msg});persist();alert('Support request saved in this demo.');document.getElementById('helpmsg').value=''}
+renderCats();renderProducts();renderCart();renderOrders();renderSaved();
+</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
